@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5125a5">
+  <meta name="description" content="The Secret Monster — a playful English-learning adventure for young children.">
+  <title>The Secret Monster</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" aria-label="Game controls">
+      <button class="icon-button home-nav-button hidden" id="homeButton" aria-label="Home" title="Home"><span class="home-button-icon" aria-hidden="true">⌂</span><span class="home-button-label">HOME</span></button>
+      <div class="mini-brand"><span class="brand-star" aria-hidden="true"><img src="assets/images/rewards/mission-star.png" alt=""></span> THE SECRET MONSTER</div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" aria-label="Turn sound off" title="Sound on">♪</button>
+        <button class="icon-button reset-button" id="resetButton" aria-label="Reset game" title="Reset game">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active home-screen" id="homeScreen" aria-labelledby="homeTitle">
+        <video class="home-video" id="homeHeroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/images/scenes/magic-laboratory.png" aria-hidden="true">
+          <source src="assets/video/secret-monster-intro.mp4" type="video/mp4">
+        </video>
+        <div class="home-video-fallback" aria-hidden="true">
+          <img class="lab-scene" src="assets/images/scenes/magic-laboratory.png" alt="">
+          <img class="home-fox" src="assets/images/fox/fox-welcome.png" alt="">
+          <div class="mystery-glow"><img src="assets/images/rewards/mystery-monster.png" alt=""></div>
+        </div>
+        <div class="home-video-shade" aria-hidden="true"></div>
+        <div class="ambient-stars" aria-hidden="true"></div>
+        <div class="home-content">
+          <div class="home-copy">
+            <p class="eyebrow">A MAGICAL ENGLISH ADVENTURE</p>
+            <h1 id="homeTitle">THE SECRET<br><span>MONSTER</span></h1>
+            <p class="subtitle">Listen, play and discover!</p>
+            <p class="intro">Learn ten body words, complete six magical missions, and become a Monster Expert!</p>
+            <button class="primary-button giant-button" id="playButton"><span>PLAY</span><b aria-hidden="true">▶</b></button>
+            <div class="home-progress" aria-label="Magic-piece progress">
+              <span>MAGIC STARS</span>
+              <div class="piece-tracker home-tracker" data-progress aria-label="Six mission stars"></div>
+            </div>
+          </div>
+        </div>
+        <button class="home-video-replay" id="replayHomeVideo" type="button" aria-label="Replay intro video" title="Replay video" hidden>↻ <span>REPLAY</span></button>
+      </section>
+
+      <section class="screen dictionary-screen" id="dictionaryScreen" aria-labelledby="dictionaryTitle">
+        <div class="screen-heading">
+          <div><p class="eyebrow">TAP, LOOK &amp; LISTEN</p><h2 id="dictionaryTitle">PICTURE DICTIONARY</h2></div>
+          <div class="teacher-tip"><img id="dictionaryFox" data-fox-guide src="assets/images/fox/fox-teacher.png" alt="Fox teacher"><p>Tap every picture!</p></div>
+        </div>
+        <div class="dictionary-layout">
+          <div class="word-grid" id="wordGrid"></div>
+          <aside class="dictionary-monster" aria-label="Monster body preview">
+            <div class="speech-bubble" id="dictionaryBubble">Let's learn!</div>
+            <img id="dictionaryMonster" src="assets/images/fox/fox-read.png" alt="Fox reading the picture dictionary">
+          </aside>
+        </div>
+        <div class="bottom-action"><button class="primary-button" id="startQuizButton">READY? LET'S PLAY! <b>▶</b></button></div>
+      </section>
+
+      <section class="screen quiz-screen" id="quizScreen" aria-labelledby="quizTitle">
+        <div class="screen-heading compact"><div><p class="eyebrow">LISTEN AND CHOOSE</p><h2 id="quizTitle">GET A 5 FROM FOX!</h2></div><div class="round-pips" id="quizPips"></div></div>
+        <div class="game-panel quiz-panel">
+          <div class="quiz-guide"><img id="quizFox" data-fox-guide src="assets/images/fox/fox-teacher.png" alt="Fox teacher"><div><button class="listen-button" id="quizReplay">♪ LISTEN AGAIN</button><p class="prompt-text" id="quizPrompt">Find the nose!</p></div></div>
+          <div class="choice-grid" id="quizChoices"></div>
+          <div class="inline-feedback" id="quizFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="screen adventure-screen" id="adventureScreen" aria-labelledby="adventureTitle">
+        <div class="adventure-dashboard-header">
+          <img class="adventure-fox" src="assets/images/fox/fox-welcome.png" alt="Fox teacher in blue overalls">
+          <div class="adventure-heading-copy"><p class="eyebrow">YOUR MAGICAL JOURNEY</p><h2 id="adventureTitle">MY MONSTER ADVENTURE</h2><p>Six magical missions. One secret monster!</p></div>
+          <div class="adventure-progress"><span>MISSION STARS</span><div class="piece-tracker" data-progress aria-label="Six mission stars"></div></div>
+        </div>
+        <div class="mission-grid" id="missionGrid"></div>
+        <div class="finale-callout hidden" id="finaleCallout">
+          <img src="assets/images/rewards/magic-wand.png" alt="">
+          <div><strong>All six mission stars are glowing!</strong><span>The secret is ready...</span></div>
+          <button class="primary-button" id="openFinaleButton">MAGIC REVEAL!</button>
+        </div>
+      </section>
+
+      <section class="screen mission-screen" id="missionScreen" aria-labelledby="missionTitle">
+        <div class="screen-heading compact">
+          <button class="back-button" id="missionBack">‹ ADVENTURE</button>
+          <div><p class="eyebrow" id="missionKicker">MISSION</p><h2 id="missionTitle">LISTEN &amp; TAP</h2></div>
+          <div class="round-pips" id="missionPips"></div>
+        </div>
+        <div id="missionContent"></div>
+      </section>
+
+      <section class="screen finale-screen" id="finaleScreen" aria-labelledby="finaleTitle">
+        <div class="finale-stars" aria-hidden="true"></div>
+        <div class="finale-copy"><p class="eyebrow">THE MAGIC REVEAL</p><h2 id="finaleTitle">YOU DID IT!</h2><p>YOU FOUND THE SECRET MONSTER!</p></div>
+        <div class="finale-stage">
+          <img class="finale-fox" id="finaleFox" data-fox-guide src="assets/images/fox/fox-trophy.png" alt="Fox holding a trophy">
+          <div class="reveal-orb"><img id="finalMonster" src="assets/images/monster/monster_03.png" alt="The secret blue monster"></div>
+          <div class="flying-pieces" id="flyingPieces" aria-hidden="true"></div>
+        </div>
+        <div class="colour-picker" aria-label="Choose the monster glow"><span>MAGIC COLOUR</span><button data-hue="0" class="colour-dot cyan" aria-label="Blue"></button><button data-hue="65" class="colour-dot purple" aria-label="Purple"></button><button data-hue="285" class="colour-dot mint" aria-label="Mint"></button></div>
+        <div class="finale-actions"><button class="secondary-button" id="backAdventureButton">BACK TO ADVENTURE</button><button class="primary-button" id="playAgainButton">PLAY AGAIN</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="confirm-overlay hidden" id="resetDialog" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="confirm-card"><img src="assets/images/fox/fox-thinking.png" alt="Fox thinking"><h2 id="resetTitle">Start over?</h2><p>This will hide all six mission stars and reset the final exam.</p><div><button class="secondary-button" id="cancelReset">NO, KEEP THEM</button><button class="danger-button" id="confirmReset">YES, RESET</button></div></div>
+  </div>
+  <script src="assets/certificate-image-data.js"></script>
+  <script src="audio-manifest.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
