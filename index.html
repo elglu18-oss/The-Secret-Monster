@@ -67,13 +67,13 @@
 
         <div class="part2-menu-intro">
           <img src="assets/images/fox/fox-announcing.png" alt="Fox teacher announcing the new word quest">
-          <div><strong>Choose your next mission!</strong><span>Four new word adventures are coming in Stage 2.</span></div>
+          <div><strong>Choose your next mission!</strong><span>Monster Match is ready to play.</span></div>
         </div>
 
         <div class="part2-mission-grid" aria-label="Monster Word Quest missions">
           <article class="part2-mission-card part2-card-match">
             <div class="part2-card-art"><img src="assets/images/covers/monster_memory.png" alt="Body-part picture cards"></div>
-            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 1</span><h3>MONSTER MATCH</h3><p>Match body-part words with their pictures.</p><button type="button" disabled>COMING IN STAGE 2</button></div>
+            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 1</span><h3>MONSTER MATCH</h3><p>Match body-part words with their pictures.</p><button id="monsterMatchStart" type="button">PLAY MONSTER MATCH</button></div>
           </article>
           <article class="part2-mission-card part2-card-spelling">
             <div class="part2-card-art"><img src="assets/images/scenes/magic-laboratory.png" alt="Colourful monster magic laboratory"></div>
@@ -91,8 +91,20 @@
 
         <footer class="part2-menu-footer">
           <button class="part2-home-button" id="part2HomeButton" type="button"><span aria-hidden="true">⌂</span> HOME</button>
-          <p>Stage 1 preview — your Part 1 progress is safe.</p>
         </footer>
+      </section>
+
+      <section class="screen part2-match-screen" id="monsterMatchScreen" aria-labelledby="monsterMatchTitle">
+        <header class="match-header">
+          <nav aria-label="Monster Match navigation">
+            <button class="part2-back-button" id="monsterMatchBack" type="button">‹ BACK</button>
+            <button class="part2-home-button" id="monsterMatchHome" type="button">HOME</button>
+          </nav>
+          <h2 id="monsterMatchTitle" tabindex="-1">MONSTER MATCH</h2>
+          <img src="assets/images/fox/fox-teacher.png" alt="">
+        </header>
+        <p id="monsterMatchFeedback" class="match-feedback" role="status" aria-atomic="true"></p>
+        <div id="monsterMatchBoard"></div>
       </section>
 
       <section class="screen dictionary-screen" id="dictionaryScreen" aria-labelledby="dictionaryTitle">
