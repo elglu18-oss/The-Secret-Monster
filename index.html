@@ -7,6 +7,7 @@
   <meta name="description" content="The Secret Monster — a playful English-learning adventure for young children.">
   <title>The Secret Monster</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="part2.css">
 </head>
 <body>
   <div id="app">
@@ -38,6 +39,11 @@
             <p class="subtitle">Listen, play and discover!</p>
             <p class="intro">Learn ten body words, complete six magical missions, and become a Monster Expert!</p>
             <button class="primary-button giant-button" id="playButton"><span>PLAY</span><b aria-hidden="true">▶</b></button>
+            <button class="part2-entry-button" id="part2EntryButton" type="button">
+              <img src="assets/images/rewards/magic-wand.png" alt="" aria-hidden="true">
+              <span><small>NEW ADVENTURE</small>PART 2 — MONSTER WORD QUEST!</span>
+              <b aria-hidden="true">▶</b>
+            </button>
             <div class="home-progress" aria-label="Magic-piece progress">
               <span>MAGIC STARS</span>
               <div class="piece-tracker home-tracker" data-progress aria-label="Six mission stars"></div>
@@ -45,6 +51,48 @@
           </div>
         </div>
         <button class="home-video-replay" id="replayHomeVideo" type="button" aria-label="Replay intro video" title="Replay video" hidden>↻ <span>REPLAY</span></button>
+      </section>
+
+      <section class="screen part2-menu-screen" id="part2MenuScreen" aria-labelledby="part2Title">
+        <div class="part2-sky" aria-hidden="true"></div>
+        <header class="part2-hero">
+          <button class="part2-back-button" id="part2BackButton" type="button" aria-label="Back to The Secret Monster home page">‹ BACK</button>
+          <div class="part2-hero-copy">
+            <p class="part2-kicker">THE SECRET MONSTER — PART 2</p>
+            <h2 id="part2Title">MONSTER WORD QUEST!</h2>
+            <p class="part2-subtitle">Listen. Match. Spell. Remember!</p>
+          </div>
+          <img class="part2-hero-monster" src="assets/images/monster/monster_03.png" alt="Friendly blue monster">
+        </header>
+
+        <div class="part2-menu-intro">
+          <img src="assets/images/fox/fox-announcing.png" alt="Fox teacher announcing the new word quest">
+          <div><strong>Choose your next mission!</strong><span>Four new word adventures are coming in Stage 2.</span></div>
+        </div>
+
+        <div class="part2-mission-grid" aria-label="Monster Word Quest missions">
+          <article class="part2-mission-card part2-card-match">
+            <div class="part2-card-art"><img src="assets/images/covers/monster_memory.png" alt="Body-part picture cards"></div>
+            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 1</span><h3>MONSTER MATCH</h3><p>Match body-part words with their pictures.</p><button type="button" disabled>COMING IN STAGE 2</button></div>
+          </article>
+          <article class="part2-mission-card part2-card-spelling">
+            <div class="part2-card-art"><img src="assets/images/scenes/magic-laboratory.png" alt="Colourful monster magic laboratory"></div>
+            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 2</span><h3>SPELLING MAGIC</h3><p>Listen and build body-part words using scrambled letters.</p><button type="button" disabled>COMING IN STAGE 2</button></div>
+          </article>
+          <article class="part2-mission-card part2-card-missing">
+            <div class="part2-card-art"><img src="assets/images/covers/whats-missing.jpg" alt="Monster with a missing body part"></div>
+            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 3</span><h3>WHAT'S MISSING?</h3><p>Remember the monster, spot the missing body part and choose its English name.</p><button type="button" disabled>COMING IN STAGE 2</button></div>
+          </article>
+          <article class="part2-mission-card part2-card-creator">
+            <div class="part2-card-art"><img src="assets/images/covers/colour_the_monster.png" alt="A custom colourful monster"></div>
+            <div class="part2-card-copy"><span class="part2-mission-number">MISSION 4</span><h3>MONSTER CREATOR</h3><p>Follow English instructions to build a custom monster.</p><button type="button" disabled>COMING IN STAGE 2</button></div>
+          </article>
+        </div>
+
+        <footer class="part2-menu-footer">
+          <button class="part2-home-button" id="part2HomeButton" type="button"><span aria-hidden="true">⌂</span> HOME</button>
+          <p>Stage 1 preview — your Part 1 progress is safe.</p>
+        </footer>
       </section>
 
       <section class="screen dictionary-screen" id="dictionaryScreen" aria-labelledby="dictionaryTitle">
@@ -114,5 +162,6 @@
   <script src="assets/certificate-image-data.js"></script>
   <script src="audio-manifest.js"></script>
   <script src="script.js"></script>
+  <script src="part2.js"></script>
 </body>
 </html>
